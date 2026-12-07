@@ -13,4 +13,11 @@ dev-dist
 # arquivos pessoais / temporarios
 RegistroBr-*.png
 *.zip
-.claude/
+.claude/*
+!.claude/skills/
+
+# Central Financeira: DADOS REAIS nunca vão para o GitHub (repositório público)
+central/dados/*
+!central/dados/LEIA-ME.md
+__pycache__/
+*.pyc

@@ -1,4 +1,4 @@
-import { db, syncGuard } from '../db.js'
+import { db, syncGuard, escopoLabel } from '../db.js'
 import { formatDataBR, todayISO } from './format.js'
 
 // Coleta todos os dados do app num único objeto (usado por backup e sincronização)
@@ -117,7 +117,7 @@ export async function exportarCSV() {
   const linhas = txs.map((t) => [
     formatDataBR(t.date),
     t.type === 'income' ? 'Entrada' : 'Saida',
-    t.scope === 'escritorio' ? 'Escritorio' : 'Pessoal',
+    escopoLabel(t.scope),
     t.category || '',
     t.subcategory || '',
     t.description || '',

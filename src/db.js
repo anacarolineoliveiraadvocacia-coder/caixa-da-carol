@@ -25,6 +25,29 @@ db.version(2).stores({
   invoicePayments: '++id, cardId, monthKey, [cardId+monthKey]'
 })
 
+// --- Versao 3: identificadores estaveis para integracao com a Central Financeira ---
+// uid: identificador unico do lancamento (nao muda entre aparelhos/backups)
+// extId: identificador de origem externa (ex.: "CFIN-..." vindo da planilha central),
+//        usado para nunca importar o mesmo registro duas vezes.
+db.version(3).stores({
+  transactions:
+    '++id, date, type, scope, category, method, invoiceMonth, billKey, accountId, cardId, categoryId, subcategoryId, purchaseId, uid, extId',
+  fixedBills: '++id, name, scope, dueDay, active, extId',
+  reserveMovements: '++id, date, type, extId'
+})
+
+// Todo lancamento novo recebe um uid (mesmo os criados por telas antigas)
+db.transactions.hook('creating', function (_pk, obj) {
+  if (!obj.uid) obj.uid = novoUid()
+})
+
+export function novoUid() {
+  try {
+    if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
+  } catch (e) { /* ignore */ }
+  return 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
+}
+
 // --- Detecção de mudanças locais (para a sincronização na nuvem) ---
 // applyingRemote: quando true, as mudanças vieram da nuvem e NÃO devem gerar
 // um novo envio (evita eco). onLocalChange: callback que o sync registra.
@@ -181,6 +204,14 @@ export async function ensureSeed() {
       const novos = [...seededScopes, ...faltando]
       await db.settings.update(1, { seededScopes: novos })
       settings = { ...settings, seededScopes: novos }
+    }
+
+    // Garante uid em lancamentos antigos (inclusive vindos de backup/nuvem)
+    const semUid = await db.transactions.filter((t) => !t.uid).primaryKeys()
+    if (semUid.length > 0) {
+      await db.transaction('rw', db.transactions, async () => {
+        for (const id of semUid) await db.transactions.update(id, { uid: novoUid() })
+      })
     }
 
     // Migracao v1 -> v2 (uma unica vez)

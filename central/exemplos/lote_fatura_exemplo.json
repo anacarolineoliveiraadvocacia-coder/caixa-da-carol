@@ -1,0 +1,19 @@
+{
+  "_LEIA": "EXEMPLO DE FORMATO com valores fictícios. Não importe este arquivo na planilha real.",
+  "formato": "cfin-lote",
+  "tipo": "fatura",
+  "arquivo": "exemplo.pdf",
+  "cartao": "Cartão Exemplo",
+  "centro_padrao": "Pessoal",
+  "mes_fatura": "2027-01",
+  "fechamento": "2026-12-28",
+  "vencimento": "2027-01-05",
+  "total_fatura": 431.5,
+  "lancamentos": [
+    {"data": "2026-12-03", "descricao": "SUPERMERCADO EXEMPLO", "valor": 200.0},
+    {"data": "2026-10-15", "descricao": "LOJA EXEMPLO PARC 03/10", "valor": 80.0, "origem_divida": "Consumo"},
+    {"data": "2026-12-10", "descricao": "FACEBK *ADS", "valor": 150.0, "centro": "Escritório", "categoria": "Meta Ads"},
+    {"data": "2026-12-28", "descricao": "IOF COMPRA INTERNACIONAL", "valor": 1.5},
+    {"data": "2026-12-06", "descricao": "PAGAMENTO EFETUADO", "valor": -900.0}
+  ]
+}

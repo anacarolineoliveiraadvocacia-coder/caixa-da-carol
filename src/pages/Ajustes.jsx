@@ -4,6 +4,7 @@ import { db, getSettings, saveSettings } from '../db.js'
 import { parseValor, formatNumberBR } from '../utils/format.js'
 import { exportarCSV, exportarJSON, importarJSON } from '../utils/backup.js'
 import SyncCard from '../components/SyncCard.jsx'
+import CentralCard from '../components/CentralCard.jsx'
 
 export default function Ajustes() {
   const settings = useLiveQuery(() => getSettings(), [], null)
@@ -73,6 +74,9 @@ export default function Ajustes() {
 
       {/* Sincronização na nuvem */}
       <SyncCard />
+
+      {/* Central Financeira 2027 */}
+      <CentralCard />
 
       {/* Regra dos potes */}
       <div className="card space-y-3">
