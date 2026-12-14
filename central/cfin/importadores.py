@@ -229,7 +229,13 @@ def importar_lote_fatura(wb, lote: dict, aplicar_atualizacoes=False) -> dict:
         data = data_br(l.get("data"))
         valor = round(num(l.get("valor")), 2)
         pr = l.get("parcela")
-        parc = extrair_parcela(pr) if pr else extrair_parcela(desc)
+        parc = None
+        if pr:  # campo explícito do lote: "k/N" (não passa pelo filtro de datas)
+            mp = re.match(r"\s*(\d{1,2})\s*(?:/|DE|de)\s*(\d{1,2})\s*$", str(pr))
+            if mp and 1 <= int(mp.group(1)) <= int(mp.group(2)):
+                parc = (int(mp.group(1)), int(mp.group(2)))
+        if not parc:
+            parc = extrair_parcela(desc)
         parc_txt = f"{parc[0]}/{parc[1]}" if parc else None
         base_k = (cartao, data, valor, normalizar(desc), parc_txt)
         ocorr[base_k] = ocorr.get(base_k, 0) + 1
@@ -239,6 +245,8 @@ def importar_lote_fatura(wb, lote: dict, aplicar_atualizacoes=False) -> dict:
             continue
         cl = classificar(desc, centro_padrao)
         tipo = l.get("tipo") or cl["tipo"] or ("Parcela" if parc else "Compra")
+        if parc and parc[1] > 1 and tipo == "Compra":
+            tipo = "Parcela"
         if valor < 0 and tipo not in ("Pagamento de fatura", "Estorno"):
             tipo = "Estorno"
         centro = l.get("centro") or cl["centro"]
@@ -253,7 +261,7 @@ def importar_lote_fatura(wb, lote: dict, aplicar_atualizacoes=False) -> dict:
             rel["possiveis_dup"] += 1
 
         grupo = None
-        if parc and parc[1] > 1 and tipo == "Parcela":
+        if parc and parc[1] > 1 and tipo in ("Parcela", "Anuidade", "Parcelamento de fatura", "Empréstimo"):
             base_desc = normalizar(re.sub(r"\b\d{1,2}\s*(/|DE)\s*\d{1,2}\b", "", desc))
             grupo = "PARC-" + h(cartao, base_desc, data, parc[1], valor)
             if grupo not in parcels:
