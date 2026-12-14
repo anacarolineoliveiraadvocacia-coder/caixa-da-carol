@@ -508,11 +508,11 @@ def montar_previstos(wb):
 
 def montar_investimentos(wb):
     ws = wb[C.ABAS["inv"]]
-    titulo(ws, "12 · Investimentos — Regra 1 (18%)",
-           "Destinado ≠ investido: a reserva só conta como investimento quando existir aporte registrado na tabela abaixo.")
-    hdr = ["Mês", "Total recebido (externo)", "Base de cálculo dos 18%", "Valor destinado (18%)",
-           "Efetivamente investido", "Acumulado destinado", "Acumulado investido",
-           "Ainda disponível para investir"]
+    titulo(ws, "12 · Dízimo — Regra 1 (18%) · Investimentos",
+           "Destinado ≠ entregue: o dízimo conta como entregue quando houver lançamento na categoria Pessoal \"Dízimo (18%)\". Investimentos reais ficam na tabela abaixo.")
+    hdr = ["Mês", "Total recebido (externo)", "Base de cálculo dos 18%", "Dízimo devido (18%)",
+           "Dízimo entregue", "Acumulado devido", "Acumulado entregue",
+           "Dízimo a entregar"]
     cabecalho(ws, 4, 1, hdr, [11, 15, 15, 15, 15, 15, 15, 17])
     r1, r2 = linhas_meses(ws)
     for r in range(r1, r2 + 1):
@@ -520,7 +520,7 @@ def montar_investimentos(wb):
         ws.cell(row=r, column=2, value="=" + sumifs("rec", "vrec", [("mesrec", A), ("ext", '"S"')]))
         ws.cell(row=r, column=3, value="=" + sumifs("rec", "vrec", [("mesrec", A), ("b18", '"S"')]))
         ws.cell(row=r, column=4, value=f"=C{r}*PCT_INVEST")
-        ws.cell(row=r, column=5, value="=" + sumifs("invmov", "valor", [("mes", A), ("tipo", '"Aporte"'), ("classe", '"Regra 18%"')]))
+        ws.cell(row=r, column=5, value="=" + sumifs("invmov", "valor", [("mes", A), ("tipo", '"Aporte"'), ("classe", '"Regra 18%"')]) + "+" + sumifs("pes", "valor", [("mes", A), ("cat", '"Dízimo (18%)"')]))
         ws.cell(row=r, column=6, value=f"=SUM(D${r1}:D{r})")
         ws.cell(row=r, column=7, value=f"=SUM(E${r1}:E{r})")
         ws.cell(row=r, column=8, value=f"=F{r}-G{r}")
@@ -542,7 +542,7 @@ def montar_investimentos(wb):
 
 def montar_premiacoes(wb):
     ws = wb[C.ABAS["prem"]]
-    titulo(ws, "13 · Premiações — Regra 2 (total recebido ÷ 30)",
+    titulo(ws, "13 · Primícias — Regra 2 (total recebido ÷ 30)",
            "A referência é só um cálculo. Nada é pago nem lançado como despesa sem sua confirmação (colunas em branco).")
     hdr = ["Mês", "Base recebida (premiação)", "Divisor", "Referência de premiação",
            "Valor aprovado", "Data da aprovação", "Status", "Destino / beneficiário",
@@ -676,7 +676,8 @@ def montar_planejamento(wb):
     cabecalho(ws, 4, 1, ["Destino dos recebimentos", "% proposto", "Valor sobre a média mensal de recebimentos do escritório",
                          "Critério / observação"], [34, 11, 18, 70])
     destinos = [
-        ("Reserva de investimentos (Regra 1)", "=PCT_INVEST", "Sua regra: 18% da base de recebimentos efetivos."),
+        ("Dízimo — Igreja (Regra 1)", "=PCT_INVEST", "Sua regra: 18% dos recebimentos efetivos."),
+        ("Primícias — Igreja (Regra 2)", "=1/DIV_PREMIO", "Total recebido ÷ 30."),
         ("Reserva de emergência", None, "Até atingir META_RESERVA_MESES de custo pessoal."),
         ("Capital de giro do escritório", None, "Ver aba 16 (cenários 3/4/6 meses)."),
         ("Pró-labore", None, "Limitado à 'retirada máxima sustentável' (aba 16)."),
@@ -831,10 +832,10 @@ def montar_dashboard(wb):
             ("Juros estimados por mês (dívidas ativas)", "=SUM(" + rng("div", "jmes") + ")"),
             ("Custo financeiro pago no mês (todas)", "=" + sum3_tipos("valor", [("mes", M)], C.TIPOS_CUSTO_FINANCEIRO)),
         ]),
-        (17, 1, "INVESTIMENTOS (Regra 1 — 18%)", [
+        (17, 1, "DÍZIMO (Regra 1 — 18%)", [
             ("Base de cálculo no mês", "=" + inv_mes("C")),
-            ("Destinado no mês (18%)", "=" + inv_mes("D")),
-            ("Efetivamente investido no mês", "=" + inv_mes("E")),
+            ("Dízimo devido no mês (18%)", "=" + inv_mes("D")),
+            ("Dízimo entregue no mês", "=" + inv_mes("E")),
             ("Acumulado destinado", "=" + inv_mes("F")),
             ("Acumulado investido", "=" + inv_mes("G")),
             ("Ainda disponível para investir", "=" + inv_mes("H")),

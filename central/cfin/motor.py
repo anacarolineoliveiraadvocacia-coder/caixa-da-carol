@@ -299,7 +299,7 @@ def regra18(d: Dados):
         base = recebido(d, mes=m, base="b18")
         dest = base * pct
         inv = sum(i["valor"] for i in d.invest if i["mes"] == m and i["tipo"] == "Aporte"
-                  and i["classe"] == "Regra 18%")
+                  and i["classe"] == "Regra 18%") + gasto(d, mes=m, centro="Pessoal", cats=["Dízimo (18%)"])
         acd += dest
         aci += inv
         out.append(dict(mes=m, total=recebido(d, mes=m, so_externa=True), base=base, destinado=dest,
@@ -310,7 +310,8 @@ def regra18(d: Dados):
 def premiacoes(d: Dados):
     div = num(d.params.get("DIV_PREMIO")) or 30
     return [dict(mes=m, base=recebido(d, mes=m, base="bpre"),
-                 referencia=recebido(d, mes=m, base="bpre") / div) for m in C.meses_quadro()]
+                 referencia=recebido(d, mes=m, base="bpre") / div,
+                 entregue=gasto(d, mes=m, centro="Pessoal", cats=["Primícias (÷30)"])) for m in C.meses_quadro()]
 
 
 # ---------------------------------------------------------------------------

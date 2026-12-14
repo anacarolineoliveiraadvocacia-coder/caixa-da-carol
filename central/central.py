@@ -13,7 +13,7 @@ Comandos principais:
     posso-comprar VALOR         VERDE/AMARELO/VERMELHO
     dividas                     prioridade de quitação e origem das dívidas
     giro                        capital de giro e retirada sustentável
-    regras                      Regra 1 (18%) e Regra 2 (÷30)
+    regras                      Regra 1 (dízimo 18%) e Regra 2 (primícias ÷30)
     fechamento --mes AAAA-MM    relatório mensal completo (Markdown)
     pendencias                  lançamentos aguardando classificação
     importar-fatura ARQ         fatura PDF/CSV/OFX/JSON (lote)
@@ -143,12 +143,12 @@ def cmd_giro(a):
 
 def cmd_regras(a):
     _, d = _carregar(a)
-    print("REGRA 1 — 18%")
+    print("REGRA 1 — DÍZIMO 18%")
     for x in M.regra18(d):
         if x["base"] or x["investido"]:
             print(f"  {x['mes']:%m/%Y} recebido {brl(x['total'])} base {brl(x['base'])} destinado {brl(x['destinado'])} "
                   f"investido {brl(x['investido'])} | acumulado a investir {brl(x['disponivel'])}")
-    print("REGRA 2 — premiação (÷ divisor)")
+    print("REGRA 2 — PRIMÍCIAS (÷ divisor)")
     for x in M.premiacoes(d):
         if x["base"]:
             print(f"  {x['mes']:%m/%Y} base {brl(x['base'])} referência {brl(x['referencia'])} (aguarda confirmação)")

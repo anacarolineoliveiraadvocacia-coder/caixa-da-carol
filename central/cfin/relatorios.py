@@ -235,15 +235,15 @@ def fechamento(d: M.Dados, mes: dt.date) -> str:
         L += ["**Origem do endividamento:** " + "; ".join(f"{k}: {brl(v)}" for k, v in org.items()), ""]
     L += ["**Projeção dos próximos meses:**", "", texto_calendario(d), ""]
 
-    L += ["## Investimentos (Regra 1 — 18%)", tabela([
-        ["Valor correspondente aos 18%", brl(r18["destinado"] if r18 else 0.0)],
+    L += ["## Dízimo (Regra 1 — 18%)", tabela([
+        ["Dízimo devido (18%)", brl(r18["destinado"] if r18 else 0.0)],
         ["Efetivamente investido no mês", brl(r18["investido"] if r18 else 0.0)],
         ["Acumulado destinado", brl(r18["acum_destinado"] if r18 else 0.0)],
         ["Acumulado investido", brl(r18["acum_investido"] if r18 else 0.0)],
         ["Ainda disponível para investir", brl(r18["disponivel"] if r18 else 0.0)],
     ], ["Item", "Valor"]), ""]
     if prem:
-        L += [f"**Premiação (Regra 2):** base {brl(prem['base'])} ÷ {num(d.params.get('DIV_PREMIO')) or 30:.0f} = "
+        L += [f"**Primícias (Regra 2):** base {brl(prem['base'])} ÷ {num(d.params.get('DIV_PREMIO')) or 30:.0f} = "
               f"referência {brl(prem['referencia'])} — aguardando sua confirmação; não foi lançada como despesa.", ""]
 
     # Plano de ação
@@ -264,7 +264,7 @@ def fechamento(d: M.Dados, mes: dt.date) -> str:
     if juros:
         acoes.append(f"Eliminar a origem dos {brl(juros)} em custos financeiros (rotativo/atrasos).")
     if r18 and r18["disponivel"] > 0 and not caras:
-        acoes.append(f"Aplicar {brl(r18['disponivel'])} pendentes da regra dos 18% (com sua autorização).")
+        acoes.append(f"Entregar {brl(r18['disponivel'])} de dízimo pendente (com sua confirmação).")
     pend = sum(1 for r in d.despesas if r["cat"] == C.PENDENTE)
     if pend:
         acoes.append(f"Classificar {pend} lançamento(s) pendente(s).")

@@ -136,13 +136,15 @@ inadimplência, honorários pendentes, cenários de reserva de 3/4/6 meses e
 reforço de caixa). Faturamento ≠ lucro ≠ caixa. O escritório não financia
 indefinidamente a vida pessoal: pró-labore acima da retirada sustentável é alerta.
 
-## 7. Regras da Carol
+## 7. Regras da Carol (Igreja)
 
-- **Regra 1 (18%)**: base = recebimentos efetivos dos tipos marcados "S" na
-  aba 19 (editável). Mostre total recebido, base, destinado, acumulado,
-  efetivamente investido (só aportes registrados) e saldo a investir (`regras`).
-- **Regra 2 (÷30)**: referência = base de premiação ÷ divisor. Só cálculo e
-  histórico; status/valor aprovado preenchidos apenas pela Carol.
+- **Regra 1 — Dízimo (18%)**: 18% dos recebimentos efetivos (tipos marcados "S"
+  na aba 19) vão para a Igreja. Mostre recebido, dízimo devido, entregue
+  (lançamentos Pessoal "Dízimo (18%)") e a entregar (`regras`). Não é investimento.
+- **Regra 2 — Primícias (÷30)**: total recebido ÷ 30, também separado para a
+  Igreja. Entregue = lançamentos Pessoal "Primícias (÷30)".
+- Ambas são prioridade da Carol: entram no plano do mês ANTES das demais
+  destinações. Nunca lance como entregue sem confirmação.
 
 ## 8. Investimentos (educacional)
 
