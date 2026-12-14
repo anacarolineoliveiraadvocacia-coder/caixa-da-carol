@@ -51,6 +51,7 @@ CATEGORIAS = {
     ],
     "Filho": [
         "Alimentação", "Fraldas e higiene", "Vestuário", "Plano de saúde",
+        "Cuidadora / babá",
         "Medicamentos", "Consultas", "Escola e educação", "Brinquedos", "Lazer",
         "Transporte", "Festas e comemorações", "Despesas extraordinárias",
         PENDENTE,

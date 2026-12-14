@@ -258,6 +258,27 @@ LISTAS = [
 LISTAS_LINHA = 26
 
 
+def sincronizar_listas(wb):
+    """Reescreve as listas padronizadas da aba 19 a partir do config (planilhas antigas
+    ganham categorias novas sem perder dados) e redefine os nomes das listas."""
+    ws = wb[C.ABAS["cat"]]
+    r0 = LISTAS_LINHA
+    cab = {ws.cell(row=r0, column=c).value: c for c in range(1, ws.max_column + 1)}
+    for nome, rot, itens in LISTAS:
+        col = cab.get(rot)
+        if not col:
+            continue
+        r = r0 + 1
+        while ws.cell(row=r, column=col).value not in (None, ""):
+            ws.cell(row=r, column=col).value = None
+            r += 1
+        for j, it in enumerate(itens):
+            ws.cell(row=r0 + 1 + j, column=col, value=it)
+        if nome in wb.defined_names:
+            del wb.defined_names[nome]
+        nome_def(wb, nome, f"{q(ws.title)}!${L(col)}${r0 + 1}:${L(col)}${r0 + len(itens)}")
+
+
 def montar_categorias(wb):
     ws = wb[C.ABAS["cat"]]
     titulo(ws, "19 · Categorias, listas e parâmetros",
