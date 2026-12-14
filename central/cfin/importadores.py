@@ -261,7 +261,7 @@ def importar_lote_fatura(wb, lote: dict, aplicar_atualizacoes=False) -> dict:
             rel["possiveis_dup"] += 1
 
         grupo = None
-        if parc and parc[1] > 1 and tipo in ("Parcela", "Anuidade", "Parcelamento de fatura", "Empréstimo"):
+        if parc and parc[1] > 1 and tipo in ("Parcela", "Anuidade", "Parcelamento de fatura", "Empréstimo", "Refinanciamento"):
             base_desc = normalizar(re.sub(r"\b\d{1,2}\s*(/|DE)\s*\d{1,2}\b", "", desc))
             grupo = "PARC-" + h(cartao, base_desc, data, parc[1], valor)
             if grupo not in parcels:
