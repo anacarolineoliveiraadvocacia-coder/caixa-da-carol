@@ -261,7 +261,8 @@ def importar_lote_fatura(wb, lote: dict, aplicar_atualizacoes=False) -> dict:
             rel["possiveis_dup"] += 1
 
         grupo = None
-        if parc and parc[1] > 1 and tipo in ("Parcela", "Anuidade", "Parcelamento de fatura", "Empréstimo", "Refinanciamento"):
+        id_div = l.get("id_divida")  # parcela de dívida já cadastrada na aba 08: não cria parcelamento novo
+        if parc and parc[1] > 1 and not id_div and tipo in ("Parcela", "Anuidade", "Parcelamento de fatura", "Empréstimo", "Refinanciamento"):
             base_desc = normalizar(re.sub(r"\b\d{1,2}\s*(/|DE)\s*\d{1,2}\b", "", desc))
             grupo = "PARC-" + h(cartao, base_desc, data, parc[1], valor)
             if grupo not in parcels:
@@ -287,7 +288,7 @@ def importar_lote_fatura(wb, lote: dict, aplicar_atualizacoes=False) -> dict:
                        forma="Crédito", conta=cartao, parc=parc_txt, vtotal=valor,
                        rateio=None if len(rateios) == 1 else rt["pct"], venc=venc,
                        status="Pago" if tipo == "Pagamento de fatura" else "Pendente",
-                       origdiv=l.get("origem_divida"), mesfat=mesfat,
+                       origdiv=l.get("origem_divida"), mesfat=mesfat, vinc=id_div,
                        grupo=grupo or (idl if len(rateios) > 1 else None),
                        classif=classif if cat_rt != C.PENDENTE else "PENDENTE",
                        origem=lote.get("origem_dado") or "Fatura", idimp=idimp,

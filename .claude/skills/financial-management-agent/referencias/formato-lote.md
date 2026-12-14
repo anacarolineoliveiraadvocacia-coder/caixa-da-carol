@@ -29,6 +29,7 @@ Valores em reais, ponto como separador decimal. Datas `AAAA-MM-DD`.
       "categoria": "opcional (nome exato da aba 19)",
       "tipo": "opcional (Compra, Parcela, Juros, IOF, Multa, Encargos, Tarifa, Anuidade, Parcelamento de fatura, Empréstimo, Refinanciamento, Estorno, Pagamento de fatura)",
       "origem_divida": "opcional (Consumo | Cobertura de atraso de recebimentos | Despesa essencial | Investimento no escritório | Emergência | Misto)",
+      "id_divida": "opcional: ID da dívida da aba 08 que esta parcela paga (não cria parcelamento novo)",
       "rateio": [{"centro": "Pessoal", "pct": 0.5}, {"centro": "Escritório", "pct": 0.5, "categoria": "Internet e telefone"}],
       "obs": "opcional"
     }
